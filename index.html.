@@ -2,254 +2,84 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Osiedlowa Liga Mistrzów – Kielce</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101820;color:#f2f5f8;font-family:Arial,sans-serif}
 header{background:#172633;padding:22px 6%;border-bottom:1px solid #30404c}
-.brand{font-size:23px;font-weight:900;letter-spacing:.5px}
+.brand{font-size:23px;font-weight:900}
 .brand span{color:#43d17d}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-nav button{background:#263947;color:white;border:0;padding:12px 17px;border-radius:6px;cursor:pointer}
-nav button.active,nav button:hover{background:#43d17d;color:#102018}
+button{background:#263947;color:white;border:0;padding:12px 17px;border-radius:6px;cursor:pointer}
+button.active,button:hover,.action{background:#43d17d;color:#102018}
 main{max-width:1100px;margin:28px auto;padding:0 16px}
-h2{font-size:22px;margin-bottom:18px}
 .panel{background:#192833;border:1px solid #2b3c48;border-radius:9px;padding:20px;margin-bottom:20px}
-.match{display:flex;align-items:center;justify-content:space-between;padding:17px 5px;border-bottom:1px solid #30404c;gap:10px}
+h2{font-size:22px}
+.match{display:flex;justify-content:space-between;padding:17px 5px;border-bottom:1px solid #30404c;gap:10px}
 .score{font-size:23px;font-weight:bold}
 .muted{color:#9eabb5;font-size:13px}
-.live{color:#43d17d;font-weight:bold;font-size:12px}
 table{width:100%;border-collapse:collapse;text-align:center}
 th,td{padding:13px 7px;border-bottom:1px solid #30404c}
 th{color:#9eabb5;font-size:12px}
 td:first-child,th:first-child{text-align:left}
 input,select{width:100%;padding:12px;margin:7px 0;background:#101820;border:1px solid #43535f;color:white;border-radius:5px}
-.action{background:#43d17d;color:#102018;border:0;padding:12px 18px;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:8px}
 .hidden{display:none}
 footer{text-align:center;padding:25px;color:#82919c;font-size:12px}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">OSIEDLOWA LIGA MISTRZÓW <span>– KIELCE</span></div>
- <nav>
-  <button class="active" onclick="showPage('home',this)">Strona główna</button>
-  <button onclick="showPage('results',this)">Wyniki</button>
-  <button onclick="showPage('table',this)">Tabela</button>
-  <button onclick="showPage('schedule',this)">Terminarz</button>
-  <button onclick="showPage('admin',this)">Administrator</button>
- </nav>
+<div class="brand">OSIEDLOWA LIGA MISTRZÓW <span>– KIELCE</span></div>
+<nav>
+<button class="active" onclick="showPage('home',this)">Strona główna</button>
+<button onclick="showPage('results',this)">Wyniki</button>
+<button onclick="showPage('table',this)">Tabela</button>
+<button onclick="showPage('schedule',this)">Terminarz</button>
+<button onclick="showPage('admin',this)">Administrator</button>
+</nav>
 </header>
 <main>
 <section id="home">
- <div class="panel">
-  <h2>Witaj w Osiedlowej Lidze Mistrzów!</h2>
-  <p class="muted">Wszystkie wyniki, tabele i informacje o rozgrywkach w jednym miejscu.</p>
- </div>
- <div class="panel">
-  <h2>Ostatnie wyniki</h2>
-  <div id="homeMatches" class="muted">Brak rozegranych spotkań.</div>
- </div>
+<div class="panel">
+<h2>Witamy w Osiedlowej Lidze Mistrzów!</h2>
+<p class="muted">Wszystkie wyniki, mecze i tabele w jednym miejscu.</p>
+</div>
+<div class="panel">
+<h2>Ostatnie wyniki</h2>
+<div id="homeMatches">Brak rozegranych spotkań.</div>
+</div>
 </section>
 <section id="results" class="hidden">
- <div class="panel"><h2>Wyniki meczów</h2><div id="resultList" class="muted">Brak wyników.</div></div>
+<div class="panel"><h2>Wyniki meczów</h2><div id="resultsList">Brak wyników.</div></div>
 </section>
 <section id="table" class="hidden">
- <div class="panel">
-  <h2>Tabela ligowa</h2>
-  <table>
-   <thead><tr><th>Drużyna</th><th>M</th><th>W</th><th>R</th><th>P</th><th>Bramki</th><th>PKT</th></tr></thead>
-   <tbody id="leagueTable"><tr><td colspan="7">Dodaj drużyny i wyniki.</td></tr></tbody>
-  </table>
- </div>
+<div class="panel">
+<h2>Tabela ligowa</h2>
+<table>
+<thead><tr><th>#</th><th>Drużyna</th><th>M</th><th>PKT</th></tr></thead>
+<tbody id="tableBody"><tr><td colspan="4">Brak drużyn.</td></tr></tbody>
+</table>
+</div>
 </section>
 <section id="schedule" class="hidden">
- <div class="panel"><h2>Terminarz</h2><div id="scheduleList" class="muted">Brak zaplanowanych spotkań.</div></div>
+<div class="panel"><h2>Terminarz</h2><div id="scheduleList">Brak zaplanowanych spotkań.</div></div>
 </section>
 <section id="admin" class="hidden">
- <div class="panel">
-  <h2>Panel administratora</h2>
-  <p class="muted">Zaloguj się kontem utworzonym w Supabase.</p>
-  <input id="email" type="email" placeholder="Adres e-mail">
-  <input id="password" type="password" placeholder="Hasło">
-  <button class="action" onclick="login()">Zaloguj się</button>
-  <p id="loginStatus" class="muted"></p>
- </div>
- <div id="adminTools" class="panel hidden">
-  <h2>Dodaj drużynę</h2>
-  <input id="teamName" placeholder="Nazwa drużyny">
-  <button class="action" onclick="addTeam()">Dodaj drużynę</button>
-  <h2>Dodaj mecz</h2>
-  <select id="homeTeam"></select>
-  <select id="awayTeam"></select>
-  <input id="matchDate" type="datetime-local">
-  <input id="venue" placeholder="Miejsce meczu">
-  <button class="action" onclick="addMatch()">Dodaj mecz</button>
-  <p id="adminStatus" class="muted"></p>
-  <button class="action" onclick="logout()">Wyloguj</button>
- </div>
+<div class="panel">
+<h2>Panel administratora</h2>
+<p class="muted">Logowanie i zarządzanie ligą skonfigurujemy w kolejnym kroku.</p>
+</div>
 </section>
 </main>
 <footer>OSIEDLOWA LIGA MISTRZÓW – KIELCE</footer>
 <script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://stkeuvnykjlujvuyyrip.supabase.co";
-const SUPABASE_KEY = "sb_publishable_NvY5Csb8J2bGSVlDNxKDQA_pVSZMi6w";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-let teams = [];
-let matches = [];
-let isAdmin = false;
-
-async function login() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-  const status = document.getElementById("loginStatus");
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    status.textContent = "Błąd logowania: " + error.message;
-    return;
-  }
-
-  const { data: admin, error: adminError } = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-
-  if (adminError || !admin) {
-    await db.auth.signOut();
-    status.textContent = "To konto nie ma uprawnień administratora.";
-    return;
-  }
-
-  isAdmin = true;
-  document.getElementById("adminTools").classList.remove("hidden");
-  status.textContent = "Zalogowano jako administrator!";
-  await loadData();
+function showPage(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
 }
-
-async function logout() {
-  await db.auth.signOut();
-  isAdmin = false;
-  document.getElementById("adminTools").classList.add("hidden");
-  document.getElementById("loginStatus").textContent = "Wylogowano.";
-}
-
-async function loadData() {
-  const t = await db.from("teams").select("*").order("name");
-  const m = await db.from("matches").select("*").order("match_date");
-
-  if (t.error || m.error) {
-    console.error(t.error || m.error);
-    return;
-  }
-
-  teams = t.data;
-  matches = m.data;
-  renderData();
-}
-
-function renderData() {
-  const names = Object.fromEntries(teams.map(t => [t.id, t.name]));
-
-  const matchHTML = matches.map(m => {
-    const home = names[m.home_team_id] || "Nieznana drużyna";
-    const away = names[m.away_team_id] || "Nieznana drużyna";
-    const score = m.home_score == null
-      ? "– : –"
-      : ${m.home_score} : ${m.away_score};
-
-    return `<div class="match">
-      <span>${home}</span>
-      <span class="score">${score}</span>
-      <span>${away}</span>
-    </div>`;
-  }).join("");
-
-  document.getElementById("homeMatches").innerHTML =
-    matchHTML || "Brak rozegranych spotkań.";
-
-  document.getElementById("resultList").innerHTML =
-    matchHTML || "Brak wyników.";
-
-  document.getElementById("scheduleList").innerHTML =
-    matchHTML || "Brak zaplanowanych spotkań.";
-
-  const homeSelect = document.getElementById("homeTeam");
-  const awaySelect = document.getElementById("awayTeam");
-
-  homeSelect.innerHTML = teams.map(t =>
-    <option value="${t.id}">${t.name}</option>
-  ).join("");
-
-  awaySelect.innerHTML = teams.map(t =>
-    <option value="${t.id}">${t.name}</option>
-  ).join("");
-}
-
-async function addTeam() {
-  if (!isAdmin) return;
-
-  const name = document.getElementById("teamName").value.trim();
-  if (!name) return;
-
-  const { error } = await db.from("teams").insert({ name });
-
-  if (error) {
-    document.getElementById("adminStatus").textContent = error.message;
-    return;
-  }
-
-  document.getElementById("teamName").value = "";
-  document.getElementById("adminStatus").textContent = "Dodano drużynę!";
-  await loadData();
-}
-
-async function addMatch() {
-  if (!isAdmin) return;
-
-  const home = document.getElementById("homeTeam").value;
-  const away = document.getElementById("awayTeam").value;
-  const date = document.getElementById("matchDate").value;
-  const venue = document.getElementById("venue").value;
-
-  if (!home || !away || home === away || !date) {
-    document.getElementById("adminStatus").textContent =
-      "Wybierz dwie różne drużyny i datę.";
-    return;
-  }
-
-  const { error } = await db.from("matches").insert({
-    home_team_id: home,
-    away_team_id: away,
-    match_date: new Date(date).toISOString(),
-    venue,
-    status: "scheduled"
-  });
-
-  if (error) {
-    document.getElementById("adminStatus").textContent = error.message;
-    return;
-  }
-
-  document.getElementById("adminStatus").textContent = "Dodano mecz!";
-  await loadData();
-}
-
-loadData();
-</script>
 </script>
 </body>
 </html>
