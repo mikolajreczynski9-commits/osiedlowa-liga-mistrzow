@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osiedlowa Liga Mistrzów – Kielce</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:#f2f5f8;font-family:Arial,sans-serif}
+header{background:#172633;padding:22px 6%;border-bottom:1px solid #30404c}
+.brand{font-size:23px;font-weight:900;letter-spacing:.5px}
+.brand span{color:#43d17d}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav button{background:#263947;color:white;border:0;padding:12px 17px;border-radius:6px;cursor:pointer}
+nav button.active,nav button:hover{background:#43d17d;color:#102018}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+h2{font-size:22px;margin-bottom:18px}
+.panel{background:#192833;border:1px solid #2b3c48;border-radius:9px;padding:20px;margin-bottom:20px}
+.match{display:flex;align-items:center;justify-content:space-between;padding:17px 5px;border-bottom:1px solid #30404c;gap:10px}
+.score{font-size:23px;font-weight:bold}
+.muted{color:#9eabb5;font-size:13px}
+.live{color:#43d17d;font-weight:bold;font-size:12px}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{padding:13px 7px;border-bottom:1px solid #30404c}
+th{color:#9eabb5;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+input,select{width:100%;padding:12px;margin:7px 0;background:#101820;border:1px solid #43535f;color:white;border-radius:5px}
+.action{background:#43d17d;color:#102018;border:0;padding:12px 18px;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:8px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#82919c;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">OSIEDLOWA LIGA MISTRZÓW <span>– KIELCE</span></div>
+ <nav>
+  <button class="active" onclick="showPage('home',this)">Strona główna</button>
+  <button onclick="showPage('results',this)">Wyniki</button>
+  <button onclick="showPage('table',this)">Tabela</button>
+  <button onclick="showPage('schedule',this)">Terminarz</button>
+  <button onclick="showPage('admin',this)">Administrator</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="panel">
+  <h2>Witaj w Osiedlowej Lidze Mistrzów!</h2>
+  <p class="muted">Wszystkie wyniki, tabele i informacje o rozgrywkach w jednym miejscu.</p>
+ </div>
+ <div class="panel">
+  <h2>Ostatnie wyniki</h2>
+  <div id="homeMatches" class="muted">Brak rozegranych spotkań.</div>
+ </div>
+</section>
+<section id="results" class="hidden">
+ <div class="panel"><h2>Wyniki meczów</h2><div id="resultList" class="muted">Brak wyników.</div></div>
+</section>
+<section id="table" class="hidden">
+ <div class="panel">
+  <h2>Tabela ligowa</h2>
+  <table>
+   <thead><tr><th>Drużyna</th><th>M</th><th>W</th><th>R</th><th>P</th><th>Bramki</th><th>PKT</th></tr></thead>
+   <tbody id="leagueTable"><tr><td colspan="7">Dodaj drużyny i wyniki.</td></tr></tbody>
+  </table>
+ </div>
+</section>
+<section id="schedule" class="hidden">
+ <div class="panel"><h2>Terminarz</h2><div id="scheduleList" class="muted">Brak zaplanowanych spotkań.</div></div>
+</section>
+<section id="admin" class="hidden">
+ <div class="panel">
+  <h2>Panel administratora</h2>
+  <p class="muted">Zaloguj się kontem utworzonym w Supabase.</p>
+  <input id="email" type="email" placeholder="Adres e-mail">
+  <input id="password" type="password" placeholder="Hasło">
+  <button class="action" onclick="login()">Zaloguj się</button>
+  <p id="loginStatus" class="muted"></p>
+ </div>
+ <div id="adminTools" class="panel hidden">
+  <h2>Dodaj drużynę</h2>
+  <input id="teamName" placeholder="Nazwa drużyny">
+  <button class="action" onclick="addTeam()">Dodaj drużynę</button>
+  <h2>Dodaj mecz</h2>
+  <select id="homeTeam"></select>
+  <select id="awayTeam"></select>
+  <input id="matchDate" type="datetime-local">
+  <input id="venue" placeholder="Miejsce meczu">
+  <button class="action" onclick="addMatch()">Dodaj mecz</button>
+  <p id="adminStatus" class="muted"></p>
+  <button class="action" onclick="logout()">Wyloguj</button>
+ </div>
+</section>
+</main>
+<footer>OSIEDLOWA LIGA MISTRZÓW – KIELCE</footer>
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+</script>
+</body>
+</html>
+
