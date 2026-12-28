@@ -95,7 +95,7 @@ footer{text-align:center;padding:25px;color:#82919c;font-size:12px}
 <script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://stkeuvnykjlujvuyyrip.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://stkeuvnykjlujvuyyrip.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NvY5Csb8J2bGSVlDNxKDQA_pVSZMi6w";
 
 const db = window.supabase.createClient(
